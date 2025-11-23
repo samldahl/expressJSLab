@@ -47,15 +47,37 @@ app.get('/greetings/:userName', (request, response) => {
 //         res.send(`<h1>roll ${roll}</h1>`);
 //     }
 // })
+
 // I want that one. route
-app.get('/roll/:number', (req, res) => {
-    const number = req.params.number;
-    if (number < collectibles.length) {
-        res.send(`<h1>Good index</h1>`);
+app.get('/collectibles/:index', (req, res) => {
+    const index = req.params.index;
+    if (isNaN(index)) {
+        res.send('This item is not yet in stock. Check back soon!');
+    } else if (index < 0) {
+        res.send('This item is not yet in stock. Check back soon!');
+    } else if (index >= collectibles.length) {
+        res.send('This item is not yet in stock. Check back soon!');
     } else {
-        res.send(`<h1>Not in ${number}</h1>`);
+        const item = collectibles[index];
+        res.send(` ${item.name}? costs ${item.price}!`);
     }
 })
+
+
+// Dice NaN
+app.get('/roll/:number', (req, res) => {
+    const number = req.params.number;
+    
+    if (isNaN(number) === true ) {
+        res.send(`<h1>${number} is not a number </h1>`);
+    } else {
+        const roll = Math.floor(Math.random() * (Number(number) + 1));
+        res.send(`You rolled a ${roll}.`);
+    }
+})
+    
+    
+
 
 // Parameters
 app.get('/shoes/', (req, res) => {
